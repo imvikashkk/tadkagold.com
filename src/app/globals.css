@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --background: #07070a;
+  --foreground: #f4f4f6;
+  --brand-1: #e8590c;
+  --brand-2: #f59f00;
+  --brand-3: #ffd43b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-bebas);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--brand-1);
+  color: #fff;
+}
+
+.font-display {
+  font-family: var(--font-bebas), Impact, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.brand-text {
+  background: linear-gradient(90deg, var(--brand-1), var(--brand-2) 50%, var(--brand-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-brand {
+  background: linear-gradient(90deg, var(--brand-1), var(--brand-2));
+  color: #fff;
+  box-shadow: 0 8px 30px -8px rgb(232 89 12 / 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn-brand:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 10px 40px -6px rgb(232 89 12 / 0.75);
+  transform: translateY(-1px);
+}
+.btn-brand:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.glass {
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Poster wall marquee in the hero */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.marquee-left { animation: marquee-left 70s linear infinite; }
+.marquee-right { animation: marquee-right 80s linear infinite; }
+
+@keyframes glow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.08); }
+}
+.glow { animation: glow 8s ease-in-out infinite; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
+.rise-2 { animation-delay: 0.12s; }
+.rise-3 { animation-delay: 0.24s; }
+.rise-4 { animation-delay: 0.36s; }
+
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgb(232 89 12 / 0.7); }
+  100% { box-shadow: 0 0 0 10px rgb(232 89 12 / 0); }
+}
+.pulse-dot { animation: pulse-dot 1.6s ease-out infinite; }
+
+.poster { transition: transform 0.35s cubic-bezier(.2,.7,.2,1), box-shadow 0.35s ease; }
+.row-card:hover .poster {
+  transform: scale(1.05);
+  box-shadow: 0 20px 50px -12px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.2);
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-icon { transform: rotate(45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-left, .marquee-right, .glow, .rise, .pulse-dot { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Long-form legal text */
+.legal { color: rgb(255 255 255 / 0.65); line-height: 1.75; font-size: 0.95rem; }
+.legal h2 { color: #fff; font-size: 1.25rem; font-weight: 700; margin-top: 2.75rem; margin-bottom: 0.75rem; scroll-margin-top: 6rem; }
+.legal p, .legal ul { margin-top: 0.75rem; }
+.legal ul { list-style: disc; padding-left: 1.25rem; }
+.legal li { margin-top: 0.35rem; }
+.legal li::marker { color: var(--brand-2); }
+.legal strong { color: #fff; font-weight: 600; }
+.legal a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.legal a:hover { color: var(--brand-3); }
