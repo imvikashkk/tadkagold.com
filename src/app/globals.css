@@ -1,129 +1,102 @@
 @import "tailwindcss";
 
 :root {
-  --background: #07070a;
-  --foreground: #f4f4f6;
-  --brand-1: #e8590c;
-  --brand-2: #f59f00;
-  --brand-3: #ffd43b;
+  --background: #ffffff;
+  --foreground: #171717;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-display: var(--font-bebas);
+  --font-mono: var(--font-geist-mono);
 }
 
-html {
-  scroll-behavior: smooth;
-  color-scheme: dark;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-::selection {
-  background: var(--brand-1);
-  color: #fff;
+/* ── Tadka Gold site look (all pages except /auth, which carries its own styles) ── */
+.k-body {
+  font-family: var(--font-poppins), var(--font-mukta), system-ui, sans-serif;
+  background: var(--k-ink, #0c0809);
+  color: var(--k-cream, #f5efe6);
+}
+.k-display {
+  font-family: var(--font-anton), Impact, 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+}
+.k-hindi {
+  font-family: var(--font-mukta), sans-serif;
+}
+.k-noscroll {
+  scrollbar-width: none;
+}
+.k-noscroll::-webkit-scrollbar {
+  display: none;
+}
+/* Paper grain over flat ink — keeps big dark areas from looking empty */
+.k-grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes kRise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.k-rise {
+  animation: kRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .k-rise { animation: none; }
 }
 
-.font-display {
-  font-family: var(--font-bebas), Impact, sans-serif;
-  letter-spacing: 0.02em;
+/* ── Info pages (about, careers, press, help, devices, contact, cookies) — same layout as the sister sites ── */
+:root {
+  --brand-1: #ef233c;
+  --brand-2: #ff7a18;
+  --brand-3: #facc15;
 }
-
 .brand-text {
   background: linear-gradient(90deg, var(--brand-1), var(--brand-2) 50%, var(--brand-3));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-
 .btn-brand {
   background: linear-gradient(90deg, var(--brand-1), var(--brand-2));
   color: #fff;
-  box-shadow: 0 8px 30px -8px rgb(232 89 12 / 0.6);
+  box-shadow: 0 8px 30px -8px color-mix(in srgb, var(--brand-1) 60%, transparent);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 .btn-brand:hover {
   filter: brightness(1.08);
-  box-shadow: 0 10px 40px -6px rgb(232 89 12 / 0.75);
+  box-shadow: 0 10px 40px -6px rgb(239 35 60 / 0.75);
   transform: translateY(-1px);
 }
-.btn-brand:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-}
-
-.glass {
-  background: rgb(255 255 255 / 0.06);
-  border: 1px solid rgb(255 255 255 / 0.1);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-/* Poster wall marquee in the hero */
-@keyframes marquee-left {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-@keyframes marquee-right {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
-}
-.marquee-left { animation: marquee-left 70s linear infinite; }
-.marquee-right { animation: marquee-right 80s linear infinite; }
-
-@keyframes glow {
-  0%, 100% { opacity: 0.55; transform: scale(1); }
-  50% { opacity: 0.85; transform: scale(1.08); }
-}
-.glow { animation: glow 8s ease-in-out infinite; }
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.rise { animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
-.rise-2 { animation-delay: 0.12s; }
-.rise-3 { animation-delay: 0.24s; }
-.rise-4 { animation-delay: 0.36s; }
-
-@keyframes pulse-dot {
-  0% { box-shadow: 0 0 0 0 rgb(232 89 12 / 0.7); }
-  100% { box-shadow: 0 0 0 10px rgb(232 89 12 / 0); }
-}
-.pulse-dot { animation: pulse-dot 1.6s ease-out infinite; }
-
-.poster { transition: transform 0.35s cubic-bezier(.2,.7,.2,1), box-shadow 0.35s ease; }
-.row-card:hover .poster {
-  transform: scale(1.05);
-  box-shadow: 0 20px 50px -12px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.2);
-}
-
-.no-scrollbar { scrollbar-width: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
-
-details > summary { list-style: none; }
-details > summary::-webkit-details-marker { display: none; }
-details[open] .faq-icon { transform: rotate(45deg); }
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-left, .marquee-right, .glow, .rise, .pulse-dot { animation: none; }
-  html { scroll-behavior: auto; }
-}
-
-/* Long-form legal text */
-.legal { color: rgb(255 255 255 / 0.65); line-height: 1.75; font-size: 0.95rem; }
-.legal h2 { color: #fff; font-size: 1.25rem; font-weight: 700; margin-top: 2.75rem; margin-bottom: 0.75rem; scroll-margin-top: 6rem; }
-.legal p, .legal ul { margin-top: 0.75rem; }
-.legal ul { list-style: disc; padding-left: 1.25rem; }
-.legal li { margin-top: 0.35rem; }
-.legal li::marker { color: var(--brand-2); }
-.legal strong { color: #fff; font-weight: 600; }
-.legal a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-.legal a:hover { color: var(--brand-3); }
+.btn-brand:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.info-faq > summary { list-style: none; }
+.info-faq > summary::-webkit-details-marker { display: none; }
+.info-faq[open] .faq-icon { transform: rotate(45deg); }
+.info-legal { color: rgb(255 255 255 / 0.65); line-height: 1.75; font-size: 0.95rem; }
+.info-legal h2 { color: #fff; font-size: 1.25rem; font-weight: 700; margin-top: 2.75rem; margin-bottom: 0.75rem; }
+.info-legal p { margin-top: 0.75rem; }
+.info-legal a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.info-legal a:hover { color: var(--brand-3); }

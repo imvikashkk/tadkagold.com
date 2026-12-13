@@ -1,163 +1,130 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { LegalDoc, type LegalSection } from "@/components/LegalDoc";
-import { PageShell } from "@/components/PageShell";
-import { SUPPORT_EMAIL } from "@/components/data";
+import type { Metadata } from 'next';
+import LegalPage, { SUPPORT_EMAIL } from '@/components/LegalPage';
 
 export const metadata: Metadata = {
-  title: "Terms of Use — Tadka Gold",
-  description: "The terms that apply when you use Tadka Gold.",
+  title: 'Terms & Conditions | Tadka Gold',
 };
-
-const mail = <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>;
-
-const SECTIONS: LegalSection[] = [
-  {
-    id: "acceptance",
-    title: "Acceptance of these terms",
-    body: (
-      <p>
-        These Terms of Use (&quot;Terms&quot;) govern your access to and use of Tadka Gold, including our website,
-        mobile and TV apps and all content made available through them (the &quot;Service&quot;). Tadka Gold is
-        operated by Zenz World (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;). By creating an account or using
-        the Service you agree to these Terms. If you do not agree, please do not use the Service.
-      </p>
-    ),
-  },
-  {
-    id: "eligibility",
-    title: "Eligibility & accounts",
-    body: (
-      <ul>
-        <li>You must be at least 18 years old to create an account and buy a pass. Minors may use the Service only under the supervision of a parent or guardian.</li>
-        <li>You are responsible for the accuracy of the information you provide and for keeping your login details confidential.</li>
-        <li>You are responsible for all activity under your account. Tell us immediately at {mail} if you suspect unauthorised use.</li>
-      </ul>
-    ),
-  },
-  {
-    id: "passes",
-    title: "Passes, pricing & payment",
-    body: (
-      <>
-        <p>Access to the Service is provided through prepaid passes. Current passes are:</p>
-        <ul>
-          <li><strong>2 Days Pass</strong> — ₹169</li>
-          <li><strong>7 Days Pass</strong> — ₹199</li>
-          <li><strong>15 Days Pass</strong> — ₹299</li>
-          <li><strong>30 Days Pass</strong> — ₹399</li>
-        </ul>
-        <p>
-          Prices are in Indian Rupees and include applicable taxes unless stated otherwise. A pass is valid for the
-          period shown at the time of purchase, starting from activation. We may change prices or passes in future;
-          changes will not affect a pass you have already bought.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "refunds",
-    title: "Cancellations & refunds",
-    body: (
-      <p>
-        Passes are non-refundable once activated, except where required by law or where you were charged in error.
-        If you face a payment or technical issue, contact us at {mail} within 7 days and we will review your request.
-      </p>
-    ),
-  },
-  {
-    id: "use",
-    title: "Using the Service",
-    body: (
-      <>
-        <p>Your pass gives you a limited, personal, non-exclusive, non-transferable licence to stream content for private, non-commercial viewing. You agree not to:</p>
-        <ul>
-          <li>copy, record, download (other than through our in-app download feature), redistribute or publicly display any content;</li>
-          <li>circumvent, disable or interfere with any security, DRM or access controls;</li>
-          <li>share, sell or rent your account or pass to others;</li>
-          <li>use bots, scrapers or other automated means to access the Service;</li>
-          <li>use the Service for any unlawful purpose.</li>
-        </ul>
-      </>
-    ),
-  },
-  {
-    id: "content",
-    title: "Content & availability",
-    body: (
-      <p>
-        Content available on the Service may vary by region and may change over time. Titles carry age ratings and
-        content descriptors in line with applicable Indian regulations. Video quality depends on your device, plan and
-        internet connection. We do not guarantee that any particular title will remain available.
-      </p>
-    ),
-  },
-  {
-    id: "ip",
-    title: "Intellectual property",
-    body: (
-      <p>
-        The Service, the Tadka Gold name and logo, and all content are owned by us or our licensors and are protected
-        by copyright, trademark and other laws. Nothing in these Terms transfers any ownership rights to you.
-      </p>
-    ),
-  },
-  {
-    id: "termination",
-    title: "Suspension & termination",
-    body: (
-      <p>
-        We may suspend or terminate your access if you breach these Terms or use the Service in a way that may cause
-        harm to us, other users or third parties. You may stop using the Service and request account deletion at any
-        time by writing to {mail}.
-      </p>
-    ),
-  },
-  {
-    id: "liability",
-    title: "Disclaimers & limitation of liability",
-    body: (
-      <p>
-        The Service is provided &quot;as is&quot; and &quot;as available&quot;. To the maximum extent permitted by
-        law, we are not liable for indirect, incidental or consequential losses, and our total liability for any claim
-        relating to the Service is limited to the amount you paid for your current pass.
-      </p>
-    ),
-  },
-  {
-    id: "grievance",
-    title: "Grievance redressal",
-    body: (
-      <p>
-        If you have a complaint about content or the Service, write to our Grievance Officer at {mail} with the
-        subject &quot;Grievance&quot;. We will acknowledge your complaint within 24 hours and aim to resolve it within
-        15 days, in line with the Information Technology (Intermediary Guidelines and Digital Media Ethics Code)
-        Rules, 2021.
-      </p>
-    ),
-  },
-  {
-    id: "law",
-    title: "Governing law",
-    body: <p>These Terms are governed by the laws of India. Any disputes are subject to the exclusive jurisdiction of the courts of India.</p>,
-  },
-  {
-    id: "changes",
-    title: "Changes & contact",
-    body: (
-      <p>
-        We may update these Terms from time to time. We will post the updated version on this page and, for
-        significant changes, notify you in the app or by email. Questions? Write to {mail}. See also our{" "}
-        <Link href="/privacy">Privacy Policy</Link>.
-      </p>
-    ),
-  },
-];
 
 export default function TermsPage() {
   return (
-    <PageShell eyebrow="Legal" title="Terms of Use" updated="2 December 2026" width="prose">
-      <LegalDoc sections={SECTIONS} />
-    </PageShell>
+    <LegalPage
+      title="Terms & Conditions"
+      updated="17 March 2026"
+      intro={
+        <p className="m-0">
+          Welcome to Tadka Gold, the streaming service at tadkagold.com. The rules below apply whenever you sign up,
+          buy a pass or simply browse the site. Using the service means you accept them — if any part doesn&apos;t work
+          for you, please don&apos;t use Tadka Gold.
+        </p>
+      }
+      sections={[
+        {
+          heading: 'Adults only',
+          body: (
+            <p className="m-0">
+              Everything on Tadka Gold is made for an adult audience. You need to be 18 or older to sign up or to watch
+              anything here. When you use the service you are confirming both your age and that watching this kind of
+              content is allowed under the laws that apply to you.
+            </p>
+          ),
+        },
+        {
+          heading: 'Signing in',
+          body: (
+            <p className="m-0">
+              There are no passwords — you sign in with your mobile number and a one-time code (OTP) sent to it. Keep
+              your phone safe, because whatever happens on your account is your responsibility. Each account is meant
+              for one person; please don&apos;t share it, lend it or sell it.
+            </p>
+          ),
+        },
+        {
+          heading: 'Passes and how they work',
+          body: (
+            <ul>
+              <li>Access is sold as prepaid passes that last a fixed time — currently 1 day, 1 month, 6 months or 1 year. The plans page always shows the latest options and prices.</li>
+              <li>A pass becomes active the moment your payment is confirmed and stops on its own when its time is up. <strong className="text-white/85">Nothing renews automatically</strong> and we never charge you again unless you decide to buy another pass.</li>
+              <li>Buying a new pass while one is still running doesn&apos;t waste anything — the new days are added on top of the days you have left.</li>
+              <li>Prices and what a pass includes may change later, but a change never affects a pass you have already bought.</li>
+            </ul>
+          ),
+        },
+        {
+          heading: 'Paying',
+          body: (
+            <p className="m-0">
+              Prices are shown and charged in Indian Rupees (₹). You pay through UPI — from any UPI app or by scanning
+              the QR code. Your bank or UPI details stay inside your UPI app; we never see or keep them.
+            </p>
+          ),
+        },
+        {
+          heading: 'Refunds',
+          body: (
+            <ul>
+              <li><strong className="text-white/85">Every purchase is final and non-refundable</strong> — this includes days you didn&apos;t use, changing your mind, or watching only part of your pass.</li>
+              <li>Because passes are prepaid and never auto-renew, there is no subscription to cancel. Your pass simply runs out at the end of its period.</li>
+              <li>Paid but your pass didn&apos;t start? Write to <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> with your mobile number and the transaction details. Once we confirm the payment, we&apos;ll switch your pass on. If a payment failed on the bank or gateway side, the money returns to you automatically within your bank&apos;s usual timeline.</li>
+            </ul>
+          ),
+        },
+        {
+          heading: 'What you can and can\'t do',
+          body: (
+            <p className="m-0">
+              Your pass lets you watch for your own private, non-commercial enjoyment. Downloading, screen-recording,
+              copying, re-uploading, showing content in public, reselling it, getting around our protections or using
+              the service for anything illegal is not allowed. Accounts that do any of this can be suspended or closed,
+              and no refund will be given.
+            </p>
+          ),
+        },
+        {
+          heading: 'Ownership of content',
+          body: (
+            <p className="m-0">
+              The films, artwork, text and branding you see here are owned by Tadka Gold or by the partners who license
+              them to us, and copyright and related laws protect them.
+            </p>
+          ),
+        },
+        {
+          heading: 'Availability',
+          body: (
+            <p className="m-0">
+              We work hard to keep streaming smooth, but we can&apos;t promise the service will never go down. Titles may
+              be added to or taken out of the library at any time, and picture quality depends on your device and
+              internet speed.
+            </p>
+          ),
+        },
+        {
+          heading: 'Our liability',
+          body: (
+            <p className="m-0">
+              Tadka Gold is offered on an &quot;as is&quot; basis. As far as the law allows, the most we will be liable for
+              in connection with the service is the price you paid for the pass you currently hold.
+            </p>
+          ),
+        },
+        {
+          heading: 'Applicable law',
+          body: (
+            <p className="m-0">
+              Indian law governs these Terms, and any dispute about them will be handled by the courts of India.
+            </p>
+          ),
+        },
+        {
+          heading: 'Updates to these terms',
+          body: (
+            <p className="m-0">
+              These Terms may be revised now and then; the date at the top tells you when that last happened. If you
+              keep using Tadka Gold after a revision, you are agreeing to the updated version.
+            </p>
+          ),
+        },
+      ]}
+    />
   );
 }
